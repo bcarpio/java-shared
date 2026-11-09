@@ -1,0 +1,12 @@
+version: "1.0"
+code_generation:
+  backend: "java"
+project_context: |
+  java-shared is the PRODUCER repo in the Java cross-repo symbol-resolution test
+  pair (consumer = java-consumer). com.bcarpio.shared.MathUtils exports add and
+  multiply; java-consumer imports it and calls them across the repo boundary
+  (ADR-056).
+ingestion:
+  symbol_graph:
+    enabled: true
+    languages: ["java"]
